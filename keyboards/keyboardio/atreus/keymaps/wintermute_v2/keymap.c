@@ -1,5 +1,7 @@
 // Copyright (C) 2026  Keyboard.io, Inc
 // SPDX-License-Identifier: GPL-2.0-or-later
+//
+//
 
 #include QMK_KEYBOARD_H
 
@@ -8,6 +10,7 @@ enum layer_number {
     L_WB,
     L_WF,
     L_WS,
+    L_WD,
     L_IF,
     L_IS,
     L_META
@@ -37,6 +40,7 @@ enum custom_keycodes {
 #define SG(k)     S(G(k))
 #define GA(k)     G(A(k))
 #define GC(k)     G(C(k))
+#define SGC(k)    S(G(C(k)))
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [L_IB] = LAYOUT(
@@ -50,7 +54,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_Q,      KC_W,      KC_E,      KC_R,      KC_T,                                   KC_Y,       KC_U,      KC_I,        KC_O,       KC_P,
         KC_A,      HA(KC_S),  HC(KC_D),  HS(KC_F),  KC_G,                                   KC_H,       HS(KC_J),  HC(KC_K),    HA(KC_L),   KC_SCLN,
         KC_Z,      KC_X,      KC_C,      KC_V,      KC_B,       KC_GRV,          KC_QUOT,   KC_N,       KC_M,      KC_COMM,     KC_DOT,     KC_SLSH,
-        KC_LGUI,   KC_LALT,   KC_LCTL,   KC_ESC,    WF(KC_BSPC),KC_TAB,          KC_DEL,    WS(KC_SPC), KC_VOLD,   KC_VOLU,     SC(KC_M),   KC_BSLS
+        KC_LGUI,   KC_LALT,   KC_LCTL,   KC_ESC,    WF(KC_BSPC),KC_TAB,          MO(L_WD),  WS(KC_SPC), KC_VOLD,   KC_VOLU,     SC(KC_M),   KC_BSLS
     ),
 
     [L_IF] = LAYOUT(
@@ -67,6 +71,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_RGUI,   KC_LALT,    KC_LCTL,  KC_ESC,    KC_BSPC,   KC_TAB,           KC_DEL,    KC_SPC,     C(KC_PGUP), C(KC_PGDN),  C(KC_F11), C(KC_F12)
     ),
 
+    [L_WD] = LAYOUT(
+        XXXXXXX,     SGC(KC_LEFT), XXXXXXX,  SGC(KC_RIGHT), GC(KC_T),                                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        XXXXXXX,     GC(KC_LEFT),  XXXXXXX,  GC(KC_RIGHT),  GC(KC_W),                                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        GC(KC_COMM), GC(KC_K),     GC(KC_I), GC(KC_DOT),    XXXXXXX,  XXXXXXX,                   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        XXXXXXX,     XXXXXXX,      XXXXXXX,  XXXXXXX,       XXXXXXX,  XXXXXXX,                   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+    ),
+
     [L_IS] = LAYOUT(
         KC_EXLM,   KC_AT,     KC_HASH,   KC_DLR,    KC_PERC,                                KC_CIRC,    KC_AMPR,    KC_ASTR,     KC_LPRN,   KC_RPRN,
         HC(KC_1),  HA(KC_2),  HG(KC_3),  HS(KC_4),  KC_5,                                   KC_6,       HS(KC_7),   HG(KC_8),    HA(KC_9),  HC(KC_0),
@@ -80,6 +91,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         XXXXXXX,   KC_LBRC,   KC_RBRC,   KC_LCBR,   KC_RCBR,   KC_ESC,           KC_DOT,    KC_UNDS,    KC_MINS,    KC_EQL,      KC_PLUS,   KC_SLSH,
         KC_RGUI,   KC_LALT,   KC_LCTL,   KC_ESC,    KC_BSPC,   KC_TAB,           KC_DEL,    KC_SPC,     XXXXXXX,    XXXXXXX,     XXXXXXX,   KC_BSLS
     ),
+
+    // [L_XX] = LAYOUT(
+    //     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+    //     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+    //     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+    //     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+    // ),
 };
 
 const uint16_t PROGMEM combo_enter_comma_dot[] =     {KC_COMM,     KC_DOT,       COMBO_END};

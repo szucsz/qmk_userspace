@@ -31,6 +31,7 @@ enum layer_number {
     L_WB,
     L_WF,
     L_WS,
+    L_WD,
     L_IF,
     L_IS,
     L_META,
@@ -60,6 +61,7 @@ enum custom_keycodes {
 #define SG(k)     S(G(k))
 #define GA(k)     G(A(k))
 #define GC(k)     G(C(k))
+#define SGC(k)    S(G(C(k)))
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //`------' O O O     O O O `------'
@@ -79,13 +81,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
        KC_LCTL,  HG(KC_A),  HA(KC_S),   HC(KC_D),   HS(KC_F),   KC_G,                 KC_H,     HS(KC_J),   HC(KC_K),   HA(KC_L),   HG(KC_SCLN), KC_QUOT,
        KC_LSFT,     KC_Z,      KC_X,       KC_C,       KC_V,    KC_B,                 KC_N,        KC_M,    KC_COMM,     KC_DOT,       KC_SLSH, KC_BSLS,
   //|------------------------------------------------------------------|            |------------------------------------------------------------------------|
-                  XXXXXXX, KC_LALT, WF(KC_BSPC), KC_TAB, MS_BTN1,                   MS_BTN2, KC_DEL, WS(KC_SPC), KC_RGUI, MO(L_CURSOR),
+                  XXXXXXX, KC_LALT, WF(KC_BSPC), KC_TAB, MS_BTN1,                   MS_BTN2, MO(L_WD), WS(KC_SPC), KC_RGUI, MO(L_CURSOR),
                                                                  XXXXXXX, DF(L_IB), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
                                //`------------------------------------' O O O  O O O `------------------------------------'
   ),
 
     // left hand activated
-    //`------' O O X     O O O `------'
+    //`------' O X 0     O O O `------'
     [L_WF] = LAYOUT(
     //|------------------------------------------------------------------|            |------------------------------------------------------------------------|
       _______,   C(KC_GRV),  KC_HOME,   KC_UP,      KC_END,     KC_DEL,                      KC_F1,      KC_F2,    KC_F3,      KC_F4,      KC_F5,    KC_F6,
@@ -95,7 +97,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                               KC_VOLD, KC_VOLU, KC_BSPC, _______, MS_BTN1,               MS_BTN2,  _______, KC_SPC,  _______, _______,
                                                                      XXXXXXX, TG(L_WF) , XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
     ),
-    //`------' O O X     O O O `------'
+    //`------' O X 0     O O O `------'
     [L_IF] = LAYOUT(
     //|------------------------------------------------------------------|            |------------------------------------------------------------------------|
       _______,  C(KC_GRV),G(KC_LEFT),   KC_UP,  G(KC_RIGHT),     KC_DEL,                      KC_F1,      KC_F2,    KC_F3,     KC_F4,         KC_F5,    KC_F6,
@@ -107,7 +109,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     // right hand activated layers
-    //`------' O O O     X O O `------'
+    //`------' O O O     0 X O `------'
     [L_WS] = LAYOUT(
     //|------------------------------------------------------------------|            |------------------------------------------------------------------------|
         _______, KC_EXLM,     KC_AT,    KC_HASH,  KC_DLR,  KC_PERC,                     KC_CIRC,  KC_AMPR,  KC_ASTR,  KC_LPRN,  KC_RPRN,  KC_COMM,
@@ -118,6 +120,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                            XXXXXXX, TG(L_WS),         XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
     ),
     //`------' O O O     X O O `------'
+    [L_WD] = LAYOUT(
+      XXXXXXX, XXXXXXX,     SGC(KC_LEFT), XXXXXXX,  SGC(KC_RIGHT), GC(KC_T),                            XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+      XXXXXXX, XXXXXXX,     GC(KC_LEFT),  XXXXXXX,  GC(KC_RIGHT),  GC(KC_W),                            XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+      XXXXXXX, GC(KC_COMM), GC(KC_K),     GC(KC_I), GC(KC_DOT),    XXXXXXX,                             XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+                      XXXXXXX, XXXXXXX, XXXXXXX, TO(L_WF), XXXXXXX,        XXXXXXX, TO(L_WS), TO(L_META), XXXXXXX, XXXXXXX,
+                                                             XXXXXXX, TO(L_WB), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+    ),
+    //`------' O O O     0 X O `------'
     [L_IS] = LAYOUT(
     //|------------------------------------------------------------------|            |------------------------------------------------------------------------|
         _______, KC_EXLM,     KC_AT,    KC_HASH,  KC_DLR,  KC_PERC,                     KC_CIRC,  KC_AMPR,  KC_ASTR,  KC_LPRN,  KC_RPRN,  KC_COMM,
